@@ -39,8 +39,8 @@ export default function SuiteHero() {
           {...fadeUp(0.15)}
           className="font-sans text-[18px] text-muted max-w-xl mx-auto mb-10 leading-relaxed"
         >
-          Song management, team scheduling, and live presentation — built by
-          worship leaders, free forever.
+          Church management, worship song sets, live presentation, and a Bible app —
+          built by worship leaders, free forever.
         </motion.p>
 
         {/* CTAs */}

@@ -13,9 +13,25 @@ const appJsonLd = softwareAppJsonLd({
   name: "ChurchBuddy",
   path: "/church-buddy",
   description:
-    "ChurchBuddy is free church management software for ministries, volunteer scheduling, and role assignments, available on the web, iOS, and Android.",
+    "ChurchBuddy is free church management software with a people directory, volunteer scheduling, QR check-in, Sunday school, giving, and a Planning Center import wizard.",
   applicationCategory: "BusinessApplication",
   operatingSystem: "Web, iOS, Android",
+  featureList: [
+    "People directory",
+    "Volunteer scheduling with conflict warnings",
+    "Event registration and QR check-in",
+    "Sunday school portals",
+    "Communications: announcements, push notifications, SMS",
+    "Room and resource booking",
+    "Form builder",
+    "Online giving",
+    "Planning Center import wizard"
+  ],
+  downloadUrl: [
+    "https://church.worshipbuddy.org/login",
+    "https://apps.apple.com/us/app/churchbuddy-app/id6747605543",
+    "https://play.google.com/store/apps/details?id=org.worshipbuddycompany.ScheduleBuddyApp"
+  ],
 });
 
 export default function ChurchBuddyLayout({ children }) {

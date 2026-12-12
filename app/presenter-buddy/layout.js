@@ -16,6 +16,18 @@ const appJsonLd = softwareAppJsonLd({
     "PresenterBuddy is free church presentation software for projecting song lyrics, Bible verses, and announcements, from a simple lyrics display to a full production suite.",
   applicationCategory: "MultimediaApplication",
   operatingSystem: "macOS, Windows",
+  featureList: [
+    "Song lyrics from the WorshipBuddy songbook",
+    "Dual display output",
+    "Bible verses in multiple versions",
+    "Announcement slides",
+    "Live preview",
+    "Studio edition: NDI output, stage display, remote control, MIDI and OSC, import from ProPresenter, EasyWorship, MediaShout, OpenLP, and PowerPoint"
+  ],
+  downloadUrl: [
+    "https://github.com/WorshipBuddy/PresenterBuddy-Downloads/releases/download/lite-latest/PresenterBuddy-Mac-Installer.dmg",
+    "https://github.com/WorshipBuddy/PresenterBuddy-Downloads/releases/download/lite-latest/PresenterBuddy-Windows-Setup.exe"
+  ],
 });
 
 export default function PresenterBuddyLayout({ children }) {

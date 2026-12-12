@@ -1,4 +1,12 @@
 import Footer from "@/components/Footer";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Acceptable Use Policy — WorshipBuddy",
+  description:
+    "The rules for using WorshipBuddy's free church apps — ChurchBuddy, WorshipBuddy, PresenterBuddy, and BibleBuddy — responsibly. From our 501(c)(3) nonprofit.",
+  path: "/acceptable-use",
+});
 
 export default function AcceptableUse() {
   return (

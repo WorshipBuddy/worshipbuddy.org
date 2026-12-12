@@ -31,6 +31,9 @@ export default function WorshipBuddyPage() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center">
           <AnimatedSection>
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold font-heading text-white mb-6 leading-tight">
+              <span className="block font-mono text-[11px] sm:text-[13px] font-medium uppercase tracking-widest text-blue-300 mb-6">
+                WorshipBuddy · Free worship song &amp; setlist app
+              </span>
               Your church&apos;s music,{" "}
               <span className="text-blue-300">all in one place.</span>
             </h1>

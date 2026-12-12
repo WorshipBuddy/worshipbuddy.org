@@ -16,6 +16,20 @@ const appJsonLd = softwareAppJsonLd({
     "BibleBuddy is a free Bible reading app with offline reading, audio Bible, reading plans, and live Read in Church sync with your congregation.",
   applicationCategory: "LifestyleApplication",
   operatingSystem: "iOS, Android",
+  featureList: [
+    "Offline Bible reading",
+    "Audio Bible narration",
+    "Reading plans and streaks",
+    "Full-text Scripture search",
+    "Bookmarks and highlights",
+    "Reading insights",
+    "Friends and church community",
+    "Live Read in Church sync with PresenterBuddy"
+  ],
+  downloadUrl: [
+    "https://apps.apple.com/us/app/biblebuddy-by-worshipbuddy/id6793217168",
+    "https://play.google.com/store/apps/details?id=org.worshipbuddy.biblebuddy"
+  ],
 });
 
 export default function BibleBuddyLayout({ children }) {

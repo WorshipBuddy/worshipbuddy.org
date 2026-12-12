@@ -61,6 +61,9 @@ export default function PresenterBuddy() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
           <AnimatedSection className="text-center max-w-3xl mx-auto">
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold font-heading text-white mb-6 leading-tight">
+              <span className="block font-mono text-[11px] sm:text-[13px] font-medium uppercase tracking-widest text-[#D0E9F2] mb-6">
+                PresenterBuddy · Free church presentation software
+              </span>
               Present with <span className="text-[#D0E9F2]">confidence.</span>
             </h1>
             <p className="text-lg sm:text-xl text-[#D0E9F2]/70 mb-10 max-w-2xl mx-auto">

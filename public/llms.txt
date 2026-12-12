@@ -2,22 +2,36 @@
 
 > WorshipBuddy Company is a 501(c)(3) nonprofit providing free church
 > software. All tools are 100% free forever, with no ads, no in-app
-> purchases, and no premium tiers. One login works across the whole suite.
-> Churches start by creating their organization in ChurchBuddy.
+> purchases, and no premium tiers. One WorshipBuddy account works across
+> ChurchBuddy, WorshipBuddy, and BibleBuddy; PresenterBuddy connects to the
+> church with a pairing code. Churches start by creating their organization
+> in ChurchBuddy.
 
 ## Products
 - [ChurchBuddy](https://worshipbuddy.org/church-buddy): Free church
   management software — people directory, volunteer scheduling with
-  conflict detection, events with QR check-in, Sunday school portals,
-  communications, room booking, form builder. Free alternative to
-  Planning Center; migrate in 4 steps with the import wizard.
-  Web, iOS, and Android.
+  conflict warnings (blackout dates, fatigue, double-booking), events with
+  registration and QR check-in, Sunday school portals for admins, teachers,
+  parents, and students, communications (announcements, push notifications,
+  SMS), room and resource booking, form builder, and online giving. Free
+  alternative to Planning Center; a 4-step import wizard brings over people,
+  households, teams, services, groups, giving, attendance, and events.
+  Web (https://church.worshipbuddy.org), iOS, and Android.
 - [WorshipBuddy](https://worshipbuddy.org/worship-buddy): Song and setlist
-  management for worship teams. iOS and Android.
-- [PresenterBuddy](https://worshipbuddy.org/presenter-buddy): Live lyric
-  and media presentation for church services. macOS and Windows.
+  management for worship teams — the church's song library with lyrics and
+  chords, instant transposition, multi-language song versions, and worship
+  sets shared with the whole team. iOS and Android.
+- [PresenterBuddy](https://worshipbuddy.org/presenter-buddy): Free church
+  presentation software for song lyrics, Bible verses, and announcements,
+  with dual-display output and live preview. PresenterBuddy Studio adds NDI
+  output, stage display, remote control, MIDI/OSC, and import from
+  ProPresenter, EasyWorship, MediaShout, OpenLP, and PowerPoint. macOS and
+  Windows.
 - [BibleBuddy](https://worshipbuddy.org/bible-buddy): Free Bible reading
-  app, works offline, connects with your church community. iOS and Android.
+  app — offline reading, audio Bible, reading plans and streaks, search,
+  bookmarks and highlights, friends, and live "Read in Church" sync that puts
+  the passage on screen in PresenterBuddy onto every attendee's phone.
+  iOS and Android.
 
 ## Key facts
 - Price: $0. Free forever, funded by donations.
@@ -25,13 +39,24 @@
 - Platforms: Web, iOS, Android (ChurchBuddy); iOS, Android (WorshipBuddy,
   BibleBuddy); macOS, Windows (PresenterBuddy).
 - Getting started: create a free organization in ChurchBuddy; the same
-  login unlocks WorshipBuddy, PresenterBuddy, and BibleBuddy.
-- Planning Center migration: built-in 4-step import wizard brings over
-  people, teams, and schedules.
+  account signs in to WorshipBuddy and BibleBuddy, and PresenterBuddy pairs
+  to the organization.
+- Planning Center migration: built-in 4-step import wizard (Connect, Review,
+  Import, Done).
+
+## Common questions
+- Is ChurchBuddy really free? Yes. It is built by a 501(c)(3) nonprofit and
+  is 100% free forever, with no ads, no hidden fees, and no premium tiers.
+- What is a free alternative to Planning Center? ChurchBuddy covers people,
+  volunteer scheduling, check-in, Sunday school, giving, and events for $0,
+  and imports your data from Planning Center in 4 steps.
+- Do I need separate accounts for each app? No. One WorshipBuddy account
+  works across ChurchBuddy, WorshipBuddy, and BibleBuddy; PresenterBuddy
+  connects to your church with a pairing code.
 
 ## More
 - [About](https://worshipbuddy.org/about): Who we are and our history.
 - [Donate](https://worshipbuddy.org/donate): Support the mission; donations are tax-deductible.
 - [Changelog](https://worshipbuddy.org/changelog): Product updates.
 - [Guide](https://guide.worshipbuddy.org): User documentation.
-- [ChurchBuddy web app](https://church.worshipbuddy.org/login): Create your organization.
+- [Privacy & Security](https://worshipbuddy.org/privacy-security): We don't sell your data.

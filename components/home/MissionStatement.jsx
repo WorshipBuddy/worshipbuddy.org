@@ -4,7 +4,7 @@ import AnimatedSection from "@/components/shared/AnimatedSection";
 
 const stats = [
   { value: "500+", label: "Churches served" },
-  { value: "3", label: "Integrated tools" },
+  { value: "4", label: "Integrated tools" },
   { value: "100%", label: "Free forever" },
 ];
 

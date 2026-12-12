@@ -1,4 +1,12 @@
 import Footer from "@/components/Footer";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Terms of Service — WorshipBuddy",
+  description:
+    "Terms of Service for WorshipBuddy's free church software, including ChurchBuddy, WorshipBuddy, PresenterBuddy, and BibleBuddy, from our 501(c)(3) nonprofit.",
+  path: "/terms",
+});
 
 export default function TermsOfService() {
   return (

@@ -65,7 +65,7 @@ export default function Footer() {
               <span className="font-sans font-bold text-[15px] text-white">WorshipBuddy</span>
             </div>
             <p className="font-sans text-[13px] leading-relaxed mb-5" style={{ color: "rgba(255,255,255,0.35)" }}>
-              A 501(c)(3) nonprofit building free tools for worship teams around the world.
+              A 501(c)(3) nonprofit building free church software for worship teams and ministries around the world.
             </p>
             <div className="flex gap-2">
               {socialLinks.map((s) => (
