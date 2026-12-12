@@ -95,6 +95,9 @@ export default function BibleBuddyPage() {
             </span>
 
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold font-heading text-white mb-6 leading-tight">
+              <span className="block font-mono text-[11px] sm:text-[13px] font-medium uppercase tracking-widest mb-6" style={{ color: BB_LIGHT }}>
+                BibleBuddy · Free Bible app for iOS &amp; Android
+              </span>
               The Word, <span style={{ color: BB_LIGHT }}>everywhere you are.</span>
             </h1>
             <p className="text-lg sm:text-xl mb-10 max-w-2xl mx-auto" style={{ color: "rgba(255,255,255,0.75)" }}>

@@ -1,4 +1,12 @@
 import Footer from "@/components/Footer";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Privacy & Security — WorshipBuddy",
+  description:
+    "How WorshipBuddy protects your church's data across ChurchBuddy, WorshipBuddy, PresenterBuddy, and BibleBuddy. We don't sell your data or run retargeting ads.",
+  path: "/privacy-security",
+});
 
 export default function PrivacySecurity() {
   return (

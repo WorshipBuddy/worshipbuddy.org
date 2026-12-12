@@ -1,18 +1,26 @@
 "use client";
 
-import { FaApple, FaGooglePlay, FaDesktop, FaUsers, FaCalendarAlt, FaClipboardCheck, FaFileExcel, FaFileExport } from "react-icons/fa";
+import {
+  FaApple, FaGooglePlay, FaDesktop, FaAddressBook, FaCalendarCheck, FaQrcode, FaChild,
+  FaBullhorn, FaDoorOpen, FaWpforms, FaHandHoldingHeart, FaExchangeAlt,
+} from "react-icons/fa";
 import AnimatedSection from "@/components/shared/AnimatedSection";
 import Footer from "@/components/Footer";
 import ChurchBuddyDemo from "@/components/demos/ChurchBuddyDemo";
 import TiltCard from "@/components/ui/tilt-card";
+import { churchBuddyFaqs } from "@/lib/seo";
 
+// Feature claims verified against the ChurchBuddy app and docs (Dec 2026).
 const features = [
-  { icon: FaUsers, title: "Ministry Management", desc: "Organize multiple ministries — Musicians, Ushers, PA, and more — all in one place." },
-  { icon: FaCalendarAlt, title: "Service Scheduling", desc: "Create and schedule services like Sunday Worship, Bible Study, and special events." },
-  { icon: FaClipboardCheck, title: "Role Assignment", desc: "Assign team members to specific roles and services. Everyone knows where they need to be." },
-  { icon: FaFileExcel, title: "Excel Import", desc: "Import your existing people data via Excel spreadsheets — no manual re-entry needed." },
-  { icon: FaFileExport, title: "Export Schedules", desc: "Export schedules for printing, sharing, or archiving. Keep records organized." },
-  { icon: FaDesktop, title: "Web & Mobile", desc: "Access ChurchBuddy from any browser or download the mobile app for on-the-go management." },
+  { icon: FaAddressBook, title: "People Directory", desc: "Every member, family, and household in one searchable directory. Import from Excel or CSV — no manual re-entry." },
+  { icon: FaCalendarCheck, title: "Volunteer Scheduling", desc: "Schedule teams for every service, with warnings for blackout dates, volunteer fatigue, and double-booking. Export to Excel or Word." },
+  { icon: FaQrcode, title: "Events & QR Check-In", desc: "Event registration with custom forms, signed QR codes, and self check-in stations for events and services." },
+  { icon: FaChild, title: "Sunday School", desc: "Admin, teacher, parent, and student portals with lessons, attendance, gradebooks, and guardian records." },
+  { icon: FaBullhorn, title: "Communications", desc: "Announcements, push notifications to groups, and SMS so the right people hear the right news." },
+  { icon: FaDoorOpen, title: "Room Booking", desc: "Reserve rooms and equipment with approvals and double-booking protection, right from the church calendar." },
+  { icon: FaWpforms, title: "Form Builder", desc: "Build forms for sign-ups, requests, and event registration, and collect responses in one place." },
+  { icon: FaHandHoldingHeart, title: "Online Giving", desc: "Accept gifts online through Stripe, record offline gifts, track funds, and send giving statements." },
+  { icon: FaExchangeAlt, title: "Switch from Planning Center", desc: "A 4-step import wizard brings over people, households, teams, services, groups, giving, attendance, and events." },
 ];
 
 export default function ChurchBuddy() {
@@ -25,6 +33,9 @@ export default function ChurchBuddy() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 text-center">
           <AnimatedSection>
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold font-heading text-white mb-6 leading-tight">
+              <span className="block font-mono text-[11px] sm:text-[13px] font-medium uppercase tracking-widest text-[#CCE9E4] mb-6">
+                ChurchBuddy · Free church management software
+              </span>
               Church management,{" "}
               <span className="text-[#CCE9E4]">simplified.</span>
             </h1>
@@ -80,7 +91,7 @@ export default function ChurchBuddy() {
             <h2 className="text-3xl sm:text-4xl font-bold font-heading text-gray-900 mb-4">
               Keep your church <span style={{ color: "#0B7261" }}>organized</span>
             </h2>
-            <p className="text-gray-500 text-lg max-w-2xl mx-auto">From ministry teams to service schedules, ChurchBuddy handles it all.</p>
+            <p className="text-gray-500 text-lg max-w-2xl mx-auto">From people and volunteer schedules to check-in, Sunday school, and giving — ChurchBuddy handles it all, free.</p>
           </AnimatedSection>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -96,6 +107,25 @@ export default function ChurchBuddy() {
               </AnimatedSection>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* FAQ (also emitted as FAQPage JSON-LD in layout.js) */}
+      <section className="section-light py-24 sm:py-32">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <AnimatedSection className="text-center mb-12">
+            <h2 className="text-3xl sm:text-4xl font-bold font-heading text-gray-900 mb-4">
+              Frequently asked <span style={{ color: "#0B7261" }}>questions</span>
+            </h2>
+          </AnimatedSection>
+          <dl className="divide-y divide-[#E4E4E7] border-y border-[#E4E4E7]">
+            {churchBuddyFaqs.map(({ q, a }) => (
+              <div key={q} className="py-6">
+                <dt className="text-lg font-semibold font-heading text-gray-900 mb-2">{q}</dt>
+                <dd className="text-gray-500 leading-relaxed">{a}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 

@@ -4,15 +4,21 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { FaBookOpen, FaHeadphones, FaBroadcastTower, FaTimes } from "react-icons/fa";
+import { FaApple, FaGooglePlay, FaListUl, FaHeadphones, FaBroadcastTower, FaTimes } from "react-icons/fa";
 
 const BB = "#A6492E";
 const BB_LIGHT = "#F4E4DC";
-const STORAGE_KEY = "bb_intro_seen_v1";
+// New key so visitors who dismissed the original intro see the New Year version once.
+const STORAGE_KEY = "bb_newyear_2027_seen";
+// "The new year is coming up" goes stale on Jan 1, so stop showing it then.
+const SHOW_UNTIL = new Date(2027, 0, 1);
+
+const IOS_URL = "https://apps.apple.com/us/app/biblebuddy-by-worshipbuddy/id6793217168";
+const ANDROID_URL = "https://play.google.com/store/apps/details?id=org.worshipbuddy.biblebuddy";
 
 const highlights = [
-  { icon: FaBookOpen, text: "The full Bible — offline, in your favorite version" },
-  { icon: FaHeadphones, text: "Lifelike audio narration & guided reading plans" },
+  { icon: FaListUl, text: "Guided reading plans with daily streaks" },
+  { icon: FaHeadphones, text: "Lifelike audio narration — read or listen offline" },
   { icon: FaBroadcastTower, text: "Follow along live when your church presents a verse" },
 ];
 
@@ -21,7 +27,7 @@ export default function BibleBuddyIntroModal() {
 
   useEffect(() => {
     try {
-      if (!localStorage.getItem(STORAGE_KEY)) {
+      if (new Date() < SHOW_UNTIL && !localStorage.getItem(STORAGE_KEY)) {
         const t = setTimeout(() => setOpen(true), 1200);
         return () => clearTimeout(t);
       }
@@ -60,7 +66,7 @@ export default function BibleBuddyIntroModal() {
           <motion.div
             role="dialog"
             aria-modal="true"
-            aria-label="Introducing BibleBuddy"
+            aria-label="Start the new year with BibleBuddy"
             className="relative w-full max-w-md rounded-3xl bg-white shadow-2xl overflow-hidden"
             initial={{ opacity: 0, scale: 0.92, y: 24 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -94,18 +100,19 @@ export default function BibleBuddyIntroModal() {
               </div>
 
               <span className="relative z-10 inline-block font-mono text-[10px] font-medium uppercase tracking-widest text-white/80 mb-2">
-                New in the WorshipBuddy Suite
+                A fresh start for 2027
               </span>
               <h2 className="relative z-10 text-2xl font-bold font-heading text-white">
-                Meet BibleBuddy
+                Start the new year in the Word
               </h2>
             </div>
 
             {/* body */}
             <div className="px-8 py-7">
               <p className="text-center text-gray-500 text-sm leading-relaxed mb-6">
-                A beautiful, offline-first Bible reader made for your church —
-                free forever, no ads, no in-app purchases.
+                The new year is almost here. Download BibleBuddy now so you&apos;re
+                ready to start a reading plan on January 1 — free forever, no ads,
+                no in-app purchases.
               </p>
 
               <ul className="space-y-3 mb-7">
@@ -123,13 +130,35 @@ export default function BibleBuddyIntroModal() {
               </ul>
 
               <div className="flex flex-col gap-3">
+                <div className="grid grid-cols-2 gap-3">
+                  <a
+                    href={IOS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => { window.gtag?.("event", "download_click", { app_name: "BibleBuddy", platform: "iOS", source: "new_year_popup" }); dismiss(); }}
+                    className="btn btn-lg w-full justify-center gap-2 text-white"
+                    style={{ background: BB }}
+                  >
+                    <FaApple /><span>App Store</span>
+                  </a>
+                  <a
+                    href={ANDROID_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => { window.gtag?.("event", "download_click", { app_name: "BibleBuddy", platform: "Android", source: "new_year_popup" }); dismiss(); }}
+                    className="btn btn-lg w-full justify-center gap-2 text-white"
+                    style={{ background: BB }}
+                  >
+                    <FaGooglePlay /><span>Google Play</span>
+                  </a>
+                </div>
                 <Link
                   href="/bible-buddy"
                   onClick={dismiss}
-                  className="btn btn-lg w-full justify-center text-white"
-                  style={{ background: BB }}
+                  className="text-sm font-medium text-center hover:underline"
+                  style={{ color: BB }}
                 >
-                  Explore BibleBuddy
+                  Learn more about BibleBuddy
                 </Link>
                 <button
                   onClick={dismiss}
@@ -139,9 +168,6 @@ export default function BibleBuddyIntroModal() {
                 </button>
               </div>
 
-              <p className="text-center font-mono text-[10px] uppercase tracking-widest text-gray-400 mt-5">
-                Available now on iOS &amp; Android
-              </p>
             </div>
           </motion.div>
         </motion.div>

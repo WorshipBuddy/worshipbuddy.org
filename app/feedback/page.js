@@ -1,4 +1,12 @@
 import Footer from "@/components/Footer";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Feedback — Help Shape WorshipBuddy's Free Church Apps",
+  description:
+    "Share feature ideas, report bugs, or send feedback about WorshipBuddy's free church apps. We're a 501(c)(3) nonprofit, and your input shapes what we build next.",
+  path: "/feedback",
+});
 
 export default function Feedback() {
   return (
