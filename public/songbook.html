@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BibleBuddy - Link Song Book</title>
+  <script>
+    function handleDeepLink() {
+      const isAndroid = /android/i.test(navigator.userAgent);
+      // iPadOS Safari reports a Mac user agent: tell it apart by touch.
+      const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+      // Parse URL query parameters
+      const urlParams = new URLSearchParams(window.location.search);
+      const songbookId = (urlParams.get('id') || urlParams.get('songbookId') || '').trim();
+
+      // Songbook IDs are 1-63 letters, digits, '_' or '-'
+      const validId = /^[A-Za-z0-9_-]{1,63}$/.test(songbookId);
+
+      let appUrl = "biblebuddy://";
+      let storeUrl = "";
+
+      if (validId) {
+        appUrl += `songbook/link?id=${encodeURIComponent(songbookId.toUpperCase())}`;
+      }
+
+      if (isAndroid) {
+        storeUrl = "https://play.google.com/store/apps/details?id=org.worshipbuddy.biblebuddy";
+      } else if (isIOS) {
+        storeUrl = "https://apps.apple.com/us/app/biblebuddy-by-worshipbuddy/id6793217168";
+      } else {
+        storeUrl = "/bible-buddy";
+      }
+
+      if (validId) {
+        document.getElementById('songbook-id').textContent = songbookId.toUpperCase();
+      }
+
+      // Attempt to open the app
+      const start = Date.now();
+      if (isAndroid || isIOS) {
+        window.location = appUrl;
+      }
+
+      // Fallback: Redirect to the app store if the app does not open
+      setTimeout(() => {
+        const elapsed = Date.now() - start;
+
+        // If user is still on this page after 3000ms, redirect to app store
+        if (document.visibilityState === "visible" && elapsed < 4000 && storeUrl) {
+          window.location = storeUrl;
+        }
+      }, isAndroid || isIOS ? 3000 : 0);
+    }
+
+    // Run the function when the page loads
+    window.onload = handleDeepLink;
+  </script>
+</head>
+<body>
+  <p>Opening BibleBuddy to link song book <span id="songbook-id"></span>...</p>
+</body>
+</html>

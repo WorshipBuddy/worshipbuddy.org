@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BibleBuddy - Open Passage</title>
+  <script>
+    function handleDeepLink() {
+      const isAndroid = /android/i.test(navigator.userAgent);
+      // iPadOS Safari reports a Mac user agent: tell it apart by touch.
+      const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+      // Parse URL query parameters
+      const urlParams = new URLSearchParams(window.location.search);
+      const osis = urlParams.get('osis') || '';
+      const src = urlParams.get('src');
+
+      // Only pass on a passage reference (PSA.89.1, LAM.3.22-LAM.3.23)
+      const validOsis = /^[1-3]?[A-Z]{2,3}\.\d{1,3}(\.\d{1,3})?(-([1-3]?[A-Z]{2,3}\.)?\d{1,3}(\.\d{1,3})?)?$/.test(osis);
+
+      let appUrl = "biblebuddy://";
+      let storeUrl = "";
+
+      if (validOsis) {
+        appUrl += `read/${osis}`;
+        if (src && /^[a-z]{1,16}$/.test(src)) {
+          appUrl += `?src=${src}`;
+        }
+      }
+
+      if (isAndroid) {
+        storeUrl = "https://play.google.com/store/apps/details?id=org.worshipbuddy.biblebuddy";
+      } else if (isIOS) {
+        storeUrl = "https://apps.apple.com/us/app/biblebuddy-by-worshipbuddy/id6793217168";
+      } else {
+        storeUrl = "/bible-buddy";
+      }
+
+      // Attempt to open the app
+      const start = Date.now();
+      if (isAndroid || isIOS) {
+        window.location = appUrl;
+      }
+
+      // Fallback: Redirect to the app store if the app does not open
+      setTimeout(() => {
+        const elapsed = Date.now() - start;
+
+        // If user is still on this page after 3000ms, redirect to app store
+        if (document.visibilityState === "visible" && elapsed < 4000 && storeUrl) {
+          window.location = storeUrl;
+        }
+      }, isAndroid || isIOS ? 3000 : 0);
+    }
+
+    // Run the function when the page loads
+    window.onload = handleDeepLink;
+  </script>
+</head>
+<body>
+  <p>Opening passage in the BibleBuddy app...</p>
+</body>
+</html>

@@ -36,3 +36,19 @@
   from = "/set/:songbookId/:setNumber"
   to = "/sets.html?songbookId=:songbookId&setNumber=:setNumber"
   status = 301
+
+## BibleBuddy: open a passage (WorshipBuddy Psalmist) and link a song book (QR codes)
+[[redirects]]
+  from = "/read/:osis"
+  to = "/read.html?osis=:osis"
+  status = 301
+
+[[redirects]]
+  from = "/songbook/link"
+  to = "/songbook.html"
+  status = 301
+
+[[redirects]]
+  from = "/songbook/:songbookId"
+  to = "/songbook.html?id=:songbookId"
+  status = 301
