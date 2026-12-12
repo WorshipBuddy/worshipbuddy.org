@@ -1,0 +1,37 @@
+# WorshipBuddy
+
+> WorshipBuddy Company is a 501(c)(3) nonprofit providing free church
+> software. All tools are 100% free forever, with no ads, no in-app
+> purchases, and no premium tiers. One login works across the whole suite.
+> Churches start by creating their organization in ChurchBuddy.
+
+## Products
+- [ChurchBuddy](https://worshipbuddy.org/church-buddy): Free church
+  management software — people directory, volunteer scheduling with
+  conflict detection, events with QR check-in, Sunday school portals,
+  communications, room booking, form builder. Free alternative to
+  Planning Center; migrate in 4 steps with the import wizard.
+  Web, iOS, and Android.
+- [WorshipBuddy](https://worshipbuddy.org/worship-buddy): Song and setlist
+  management for worship teams. iOS and Android.
+- [PresenterBuddy](https://worshipbuddy.org/presenter-buddy): Live lyric
+  and media presentation for church services. macOS and Windows.
+- [BibleBuddy](https://worshipbuddy.org/bible-buddy): Free Bible reading
+  app, works offline, connects with your church community. iOS and Android.
+
+## Key facts
+- Price: $0. Free forever, funded by donations.
+- Nonprofit: WorshipBuddy Company, 501(c)(3), EIN 93-3532161.
+- Platforms: Web, iOS, Android (ChurchBuddy); iOS, Android (WorshipBuddy,
+  BibleBuddy); macOS, Windows (PresenterBuddy).
+- Getting started: create a free organization in ChurchBuddy; the same
+  login unlocks WorshipBuddy, PresenterBuddy, and BibleBuddy.
+- Planning Center migration: built-in 4-step import wizard brings over
+  people, teams, and schedules.
+
+## More
+- [About](https://worshipbuddy.org/about): Who we are and our history.
+- [Donate](https://worshipbuddy.org/donate): Support the mission; donations are tax-deductible.
+- [Changelog](https://worshipbuddy.org/changelog): Product updates.
+- [Guide](https://guide.worshipbuddy.org): User documentation.
+- [ChurchBuddy web app](https://church.worshipbuddy.org/login): Create your organization.

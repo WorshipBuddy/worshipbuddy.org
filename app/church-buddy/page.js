@@ -5,6 +5,7 @@ import AnimatedSection from "@/components/shared/AnimatedSection";
 import Footer from "@/components/Footer";
 import ChurchBuddyDemo from "@/components/demos/ChurchBuddyDemo";
 import TiltCard from "@/components/ui/tilt-card";
+import { churchBuddyFaqs } from "@/lib/seo";
 
 const features = [
   { icon: FaUsers, title: "Ministry Management", desc: "Organize multiple ministries — Musicians, Ushers, PA, and more — all in one place." },
@@ -96,6 +97,25 @@ export default function ChurchBuddy() {
               </AnimatedSection>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* FAQ (also emitted as FAQPage JSON-LD in layout.js) */}
+      <section className="section-light py-24 sm:py-32">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <AnimatedSection className="text-center mb-12">
+            <h2 className="text-3xl sm:text-4xl font-bold font-heading text-gray-900 mb-4">
+              Frequently asked <span style={{ color: "#0B7261" }}>questions</span>
+            </h2>
+          </AnimatedSection>
+          <dl className="divide-y divide-[#E4E4E7] border-y border-[#E4E4E7]">
+            {churchBuddyFaqs.map(({ q, a }) => (
+              <div key={q} className="py-6">
+                <dt className="text-lg font-semibold font-heading text-gray-900 mb-2">{q}</dt>
+                <dd className="text-gray-500 leading-relaxed">{a}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
