@@ -63,6 +63,7 @@
     color: #fff;
   }
 
+
   /* ── Cards ── */
   .card {
     @apply bg-white rounded-xl border border-border shadow-card;
@@ -132,6 +133,16 @@
     box-shadow: 0 4px 16px rgba(166,73,46,0.32);
   }
 
+  .btn-capb {
+    @apply btn text-white;
+    background: #5B3FB0;
+  }
+  .btn-capb:hover {
+    background: #3F2B82;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(91,63,176,0.32);
+  }
+
   .btn-white {
     @apply btn bg-white text-ink font-semibold;
   }
@@ -161,6 +172,7 @@
   .badge-cb { @apply bg-cb-light text-cb-dark; }
   .badge-pb { @apply bg-pb-light text-pb; }
   .badge-bb { @apply bg-bb-light text-bb-dark; }
+  .badge-capb { @apply bg-capb-light text-capb-dark; }
   .badge-neutral { @apply bg-surface-card text-muted border border-border; }
 
   /* ── Section label (eyebrow) ── */

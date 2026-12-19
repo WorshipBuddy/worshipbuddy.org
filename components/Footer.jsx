@@ -10,6 +10,7 @@ const productLinks = [
   { name: "WorshipBuddy",   href: "/worship-buddy",   dot: "#0C245E" },
   { name: "PresenterBuddy", href: "/presenter-buddy", dot: "#1E6B8A" },
   { name: "BibleBuddy",     href: "/bible-buddy",     dot: "#A6492E" },
+  { name: "CaptionBuddy",   href: "/caption-buddy",   dot: "#5B3FB0" },
 ];
 
 const resourceLinks = [

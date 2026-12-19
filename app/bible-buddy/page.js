@@ -43,7 +43,7 @@ const integrations = [
   {
     icon: FaClosedCaptioning,
     name: "CaptionBuddy",
-    color: "#7A3320",
+    color: "#5B3FB0",
     title: "Sunday sermon recap",
     description:
       "CaptionBuddy transcribes the sermon, auto-detects every Scripture reference, and saves the notes and passages into BibleBuddy as a shareable recap.",

@@ -4,7 +4,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import AnimatedSection from "@/components/shared/AnimatedSection";
-import { FaUsers, FaMusic, FaDesktop, FaBookOpen, FaArrowRight } from "react-icons/fa";
+import { FaArrowRight } from "react-icons/fa";
 
 const PRODUCTS = [
   {
@@ -21,8 +21,8 @@ const PRODUCTS = [
     color: "#0B7261",
     lightColor: "#CCE9E4",
     href: "/church-buddy",
-    relatedIds: [2, 3],
-    Icon: FaUsers,
+    relatedIds: [2, 3, 5],
+    logo: "/app-icons/church-buddy.png",
   },
   {
     id: 2,
@@ -39,7 +39,7 @@ const PRODUCTS = [
     lightColor: "#DCE4F8",
     href: "/worship-buddy",
     relatedIds: [1, 3],
-    Icon: FaMusic,
+    logo: "/app-icons/worship-buddy.png",
   },
   {
     id: 3,
@@ -55,8 +55,8 @@ const PRODUCTS = [
     color: "#1E6B8A",
     lightColor: "#D0E9F2",
     href: "/presenter-buddy",
-    relatedIds: [1, 2, 4],
-    Icon: FaDesktop,
+    relatedIds: [1, 2, 4, 5],
+    logo: "/app-icons/presenter-buddy.png",
   },
   {
     id: 4,
@@ -73,7 +73,24 @@ const PRODUCTS = [
     lightColor: "#F4E4DC",
     href: "/bible-buddy",
     relatedIds: [1, 3],
-    Icon: FaBookOpen,
+    logo: "/app-icons/bible-buddy.png",
+  },
+  {
+    id: 5,
+    name: "CaptionBuddy",
+    role: "Live captions",
+    description:
+      "Free live captions and translation for your services. Speech recognition runs on your own Mac, with output to screens, phones, OBS and YouTube.",
+    features: [
+      "Captions in 108 languages",
+      "Translate into 10 at once",
+      "Exact lyrics & Scripture from PresenterBuddy",
+    ],
+    color: "#5B3FB0",
+    lightColor: "#E5DEF7",
+    href: "/caption-buddy",
+    relatedIds: [1, 3],
+    logo: "/app-icons/caption-buddy.png",
   },
 ];
 
@@ -159,7 +176,7 @@ export default function ConnectedSuite() {
           <p className="font-sans text-[17px] text-muted max-w-2xl mx-auto leading-relaxed">
             Sign in with ChurchBuddy to set up your org. Build your sets in
             WorshipBuddy. Present them live with PresenterBuddy. Read the Word
-            with BibleBuddy. One login, four tools.
+            with BibleBuddy. Caption the service with CaptionBuddy. One login, five tools.
           </p>
         </AnimatedSection>
 
@@ -207,15 +224,14 @@ export default function ConnectedSuite() {
 
                     {/* Node tile — transitions only for click-state visual changes */}
                     <div
-                      className="relative w-16 h-16 rounded-lg flex items-center justify-center border-2 transition-[transform,background-color,color] duration-200"
+                      className="relative w-16 h-16 rounded-[14px] overflow-hidden border-2 transition-[transform,border-color] duration-200"
                       style={{
-                        background:   isActive ? product.color : product.lightColor,
-                        borderColor:  product.color,
-                        color:        isActive ? "#fff" : product.color,
+                        borderColor:  isActive ? product.color : "transparent",
                         transform:    isActive ? "scale(1.18)" : "scale(1)",
                       }}
                     >
-                      <product.Icon size={20} />
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={product.logo} alt={product.name} className="w-full h-full object-cover" />
                     </div>
 
                     {/* Label — sits below the tile, visually stable */}
@@ -318,12 +334,8 @@ export default function ConnectedSuite() {
             <AnimatedSection key={product.id} delay={i * 0.1}>
               <div className="card p-6">
                 <div className="flex items-center gap-3 mb-3">
-                  <div
-                    className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0"
-                    style={{ background: product.lightColor, color: product.color }}
-                  >
-                    <product.Icon size={15} />
-                  </div>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={product.logo} alt={product.name} className="w-10 h-10 rounded-[10px] object-cover shrink-0" />
                   <div>
                     <p className="font-mono text-[12px] font-semibold" style={{ color: product.color }}>
                       {product.name}
