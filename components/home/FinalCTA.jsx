@@ -48,6 +48,14 @@ export default function FinalCTA() {
             >
               BibleBuddy
             </Link>
+            <Link
+              href="/caption-buddy"
+              className="btn btn-lg font-sans font-semibold text-white"
+              style={{ backgroundColor: "#5B3FB0" }}
+              data-buddy-mood="happy"
+            >
+              CaptionBuddy
+            </Link>
           </div>
 
           <p className="font-mono text-[11px] mt-8" style={{ color: "rgba(255,255,255,0.25)" }}>

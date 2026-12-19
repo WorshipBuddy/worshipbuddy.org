@@ -12,6 +12,7 @@ const products = [
   { name: "worshipbuddy",   label: "WorshipBuddy",   href: "/worship-buddy",   colorClass: "text-wb" },
   { name: "presenterbuddy", label: "PresenterBuddy", href: "/presenter-buddy", colorClass: "text-pb" },
   { name: "biblebuddy",     label: "BibleBuddy",     href: "/bible-buddy",     colorClass: "text-bb" },
+  { name: "captionbuddy",   label: "CaptionBuddy",   href: "/caption-buddy",   colorClass: "text-capb" },
 ];
 
 const resources = [

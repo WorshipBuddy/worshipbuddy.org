@@ -34,6 +34,11 @@ module.exports = {
           light:   '#F4E4DC',
           dark:    '#7A3320',
         },
+        capb: {
+          DEFAULT: '#5B3FB0',
+          light:   '#E5DEF7',
+          dark:    '#3F2B82',
+        },
         // Global palette
         surface: {
           DEFAULT: '#FAFAF9',

@@ -8,6 +8,7 @@ const routes = [
   { path: "/worship-buddy", priority: 0.9 },
   { path: "/presenter-buddy", priority: 0.9 },
   { path: "/bible-buddy", priority: 0.9 },
+  { path: "/caption-buddy", priority: 0.9 },
   { path: "/about", priority: 0.6 },
   { path: "/donate", priority: 0.6 },
   { path: "/changelog", priority: 0.5 },

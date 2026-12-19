@@ -32,12 +32,20 @@
   bookmarks and highlights, friends, and live "Read in Church" sync that puts
   the passage on screen in PresenterBuddy onto every attendee's phone.
   iOS and Android.
+- [CaptionBuddy](https://worshipbuddy.org/caption-buddy): Free live captions
+  and translation for church services, on Mac (Apple Silicon) and Windows. Speech
+  recognition and translation run on the captioning computer, so service
+  audio is never uploaded (caption text goes to WorshipBuddy's servers only
+  if the church turns on ChurchBuddy app captions). Captions in 108 languages, live
+  translation into up to 10 at once, caption screen, lower third, NDI,
+  phone viewer by QR code, OBS and YouTube Live captions, live correction,
+  exact lyrics and Bible text from PresenterBuddy, and SRT/VTT export.
 
 ## Key facts
 - Price: $0. Free forever, funded by donations.
 - Nonprofit: WorshipBuddy Company, 501(c)(3), EIN 93-3532161.
 - Platforms: Web, iOS, Android (ChurchBuddy); iOS, Android (WorshipBuddy,
-  BibleBuddy); macOS, Windows (PresenterBuddy).
+  BibleBuddy); macOS, Windows (PresenterBuddy); macOS, Windows (CaptionBuddy).
 - Getting started: create a free organization in ChurchBuddy; the same
   account signs in to WorshipBuddy and BibleBuddy, and PresenterBuddy pairs
   to the organization.
