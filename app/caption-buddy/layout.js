@@ -5,7 +5,7 @@ import { pageMetadata, softwareAppJsonLd, faqJsonLd, captionBuddyFaqs } from "@/
 export const metadata = pageMetadata({
   title: "CaptionBuddy — Free Live Captions & Translation for Churches",
   description:
-    "CaptionBuddy is free live captioning and translation for church services on Mac and Windows. Speech recognition runs on your own computer, with captions in 108 languages. Built by a 501(c)(3) nonprofit.",
+    "CaptionBuddy is free live captioning and translation for church services on Mac and Windows. Speech recognition runs on your own computer, with captions in 108 languages, or on a lighter laptop with your church's own AssemblyAI account. Built by a 501(c)(3) nonprofit.",
   path: "/caption-buddy",
 });
 
@@ -26,6 +26,8 @@ const appJsonLd = softwareAppJsonLd({
     "Exact song lyrics and Bible text from PresenterBuddy",
     "Export as text, CSV, SRT, or VTT",
     "On-device training that learns your church's voices",
+    "Optional cloud captions with your church's own AssemblyAI account, for lighter computers",
+    "Remote review: volunteers correct unsure lines from ChurchBuddy on the web",
   ],
   downloadUrl: [
     "https://github.com/WorshipBuddy/CaptionBuddy-Downloads/releases/download/desktop-latest/CaptionBuddy-macOS-AppleSilicon.dmg",

@@ -56,6 +56,32 @@ const features = [
   },
 ];
 
+// Where speech is recognized: the choice setup offers.
+const listenModes = [
+  {
+    tag: "Default · Free",
+    name: "On this computer",
+    body: "Recognition and translation run on the captioning computer. Nothing to sign up for, and nothing to pay.",
+    points: [
+      "Download the models once: about 0.5 GB for speech, 1.9 GB for translation",
+      "Works offline once they're downloaded",
+      "108 languages, including Malayalam, Tamil and Telugu",
+      "Best on an Apple Silicon Mac or a PC with a graphics card",
+    ],
+  },
+  {
+    tag: "Cloud captions · Optional",
+    name: "With your church's AssemblyAI account",
+    body: "For a laptop that can't keep up on its own. AssemblyAI recognizes the speech, and can translate it too, with an API key your church creates.",
+    points: [
+      "No speech model to download, so a lighter laptop can caption",
+      "About $0.30 an hour of speech at AssemblyAI's list price; the connection closes during songs and silence, so that time isn't billed",
+      "If the internet drops mid-service, captions carry on with the computer's own model, if it's downloaded",
+      "32 languages; not Malayalam, Tamil or Telugu",
+    ],
+  },
+];
+
 const outputs = [
   { name: "Caption screen", desc: "Full-screen captions on any display, in dark, light, or a green/magenta key color. Adjust size, lines, and language." },
   { name: "Lower third", desc: "A click-through overlay with a transparent or bar look, placed where you want it on screen." },
@@ -84,7 +110,7 @@ const suite = [
 
 const steps = [
   { step: "01", title: "Download & open", desc: "Install CaptionBuddy on your Mac or Windows PC. A short setup asks for audio access, your languages, and your input." },
-  { step: "02", title: "Download the models once", desc: "About 0.5 GB for speech, and 1.9 GB if you want translation. After that, captions work offline." },
+  { step: "02", title: "Choose how it listens", desc: "Download the models once (about 0.5 GB for speech, 1.9 GB for translation) and captions work offline. Or paste your church's AssemblyAI key and skip the downloads." },
   { step: "03", title: "Press Start captions", desc: "Open the caption screen on your projector, add the lower third, or share the QR code with the room." },
 ];
 
@@ -162,7 +188,8 @@ export default function CaptionBuddyPage() {
             </h1>
             <p className="text-lg sm:text-xl mb-10 max-w-2xl mx-auto text-gray-600">
               CaptionBuddy captions your service as it happens and translates it into up to 10 languages at once.
-              Recognition and translation run on your own computer, so your service audio never leaves the room. Free forever.
+              Recognition and translation run on your own computer, so your service audio stays in the room. On a lighter
+              laptop, your church&apos;s own AssemblyAI account can do the listening instead. Free forever.
             </p>
 
             <DownloadButtons where="hero" />
@@ -200,12 +227,18 @@ export default function CaptionBuddyPage() {
               Your service stays <span style={{ color: CAP }}>in your building</span>
             </h2>
             <p className="text-gray-600 text-lg leading-relaxed mb-4">
-              Speech recognition, translation, and training all run on the captioning computer. There is no cloud
-              service to pay for, no per-minute fee, and your service audio is never uploaded.
+              Out of the box, speech recognition, translation, and training all run on the captioning computer. There is
+              no cloud service to pay for, no per-minute fee, and your service audio is never uploaded.
             </p>
-            <p className="text-gray-500 leading-relaxed">
+            <p className="text-gray-500 leading-relaxed mb-4">
               Caption text goes only where you point it: your screens, phones on your Wi-Fi, your stream, or, if you
               turn it on, WorshipBuddy&apos;s servers so your church&apos;s ChurchBuddy app can show it.
+            </p>
+            <p className="text-gray-500 leading-relaxed">
+              Two features send more, and only after you agree to it. Cloud captions stream the audio to AssemblyAI
+              under your church&apos;s own account. Remote review uploads short clips of the lines CaptionBuddy
+              wasn&apos;t sure of, so people at your church can check them; each clip is deleted once it&apos;s checked,
+              or after 14 days.
             </p>
           </AnimatedSection>
         </div>
@@ -237,6 +270,44 @@ export default function CaptionBuddyPage() {
               </AnimatedSection>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Two ways to recognize speech */}
+      <section className="section-light py-24 sm:py-32">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <AnimatedSection className="text-center mb-16">
+            <span className="font-mono text-[11px] font-medium tracking-widest uppercase mb-3 block" style={{ color: CAP }}>
+              Runs on the computer you have
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-bold font-heading text-gray-900 mb-4">
+              Two ways to <span style={{ color: CAP }}>listen</span>
+            </h2>
+            <p className="text-gray-500 text-lg max-w-2xl mx-auto">
+              Setup asks which one you want, and recommends cloud captions when your computer is too light to keep up.
+              You can switch any time between services.
+            </p>
+          </AnimatedSection>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            {listenModes.map((m, i) => (
+              <AnimatedSection key={m.name} delay={i * 0.1}>
+                <div className="card-hover p-8 h-full">
+                  <span className="font-mono text-[11px] uppercase tracking-wider" style={{ color: CAP }}>{m.tag}</span>
+                  <h3 className="text-xl font-semibold font-heading text-gray-900 mt-2 mb-2">{m.name}</h3>
+                  <p className="text-gray-500 leading-relaxed mb-4">{m.body}</p>
+                  <ul className="space-y-2 text-sm text-gray-600">
+                    {m.points.map((t) => (
+                      <li key={t} className="flex gap-3"><FaCheck className="mt-1 shrink-0" style={{ color: CAP }} /><span>{t}</span></li>
+                    ))}
+                  </ul>
+                </div>
+              </AnimatedSection>
+            ))}
+          </div>
+          <p className="text-center text-xs text-gray-400 mt-6 max-w-2xl mx-auto">
+            AssemblyAI bills your church directly, at its own prices. WorshipBuddy charges nothing and never sees the audio or your key.
+          </p>
         </div>
       </section>
 
@@ -319,8 +390,13 @@ export default function CaptionBuddyPage() {
               Every correction you make is kept with its audio. After the service, review it. When the computer is idle,
               CaptionBuddy can train on your corrections, right on that machine.
             </p>
-            <p className="leading-relaxed text-gray-500">
+            <p className="leading-relaxed mb-4 text-gray-500">
               A new model only goes live if it measures better than the one you have, tested on services it has never trained on.
+            </p>
+            <p className="leading-relaxed text-gray-500">
+              The whole church can help. Turn on remote review, and the lines CaptionBuddy wasn&apos;t sure of show up
+              in ChurchBuddy on the web for anyone you give permission to. They listen to a short clip, fix the text,
+              and the correction goes back to the captioning computer, even if it was switched off in the meantime.
             </p>
           </AnimatedSection>
         </div>
@@ -354,8 +430,9 @@ export default function CaptionBuddyPage() {
               <ul className="space-y-2 text-sm text-gray-600">
                 {[
                   "Mac: Apple Silicon (M1 or newer), macOS 13.3 or later. Intel Macs are not supported.",
-                  "Windows: a 64-bit PC. A graphics card (NVIDIA, AMD or Intel) makes captions faster.",
-                  "16 GB of memory recommended, and a feed from your sound system or a microphone.",
+                  "Windows: a 64-bit PC. A graphics card (NVIDIA, AMD or Intel) makes captions on the computer faster.",
+                  "16 GB of memory recommended to caption on the computer. A lighter laptop can use cloud captions instead.",
+                  "A feed from your sound system or a microphone.",
                 ].map((t) => (
                   <li key={t} className="flex gap-3"><FaCheck className="mt-1 shrink-0" style={{ color: CAP }} /><span>{t}</span></li>
                 ))}
