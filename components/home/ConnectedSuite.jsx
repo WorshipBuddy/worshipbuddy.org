@@ -80,7 +80,7 @@ const PRODUCTS = [
     name: "CaptionBuddy",
     role: "Live captions",
     description:
-      "Free live captions and translation for your services. Speech recognition runs on your own Mac, with output to screens, phones, OBS and YouTube.",
+      "Free live captions and translation for your services. Speech recognition runs on your own computer, or with your church's AssemblyAI account on a lighter laptop, with output to screens, phones, OBS and YouTube.",
     features: [
       "Captions in 108 languages",
       "Translate into 10 at once",
